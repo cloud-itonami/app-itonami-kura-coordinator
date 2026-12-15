@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kura-coordinator
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kuracoordinator.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kura-coordinator")
+  (:iri-base "https://itonami.cloud/ns/kura-coordinator#")
+
+  (class :kura-coordinator/OperatorNode
+    (:extends [:kotoba/Resource])
+    (:implements [:kura-coordinator/DomainGovernedArtifact])
+    (:primary-key :kura-coordinator/entityId)
+    (:required [:kura-coordinator/entityId :kura-coordinator/nodeId :kura-coordinator/physicalTb :kura-coordinator/availability :kura-coordinator/operatorDomain :kura-coordinator/siteLabel :kura-coordinator/registeredAt])
+    (:invariant "availability must be explicitly provided at registration time; neither always-on nor intermittent may be defaulted, as either default misrep")
+    (:meaning "Invariant guard on OperatorNode registration"))
+
+  (class :kura-coordinator/ShardPlacement
+    (:extends [:kotoba/Resource])
+    (:implements [:kura-coordinator/DomainGovernedArtifact])
+    (:primary-key :kura-coordinator/entityId)
+    (:required [:kura-coordinator/entityId :kura-coordinator/shardId :kura-coordinator/targetNodeId :kura-coordinator/replicationFactor :kura-coordinator/placedAt :kura-coordinator/placementActive])
+    (:invariant "A shard may only be placed on a node whose declared availability is compatible with the shard's replication factor and durability requiremen")
+    (:meaning "Placement eligibility rule on ShardPlacement"))
+
+  (class :kura-coordinator/EpochSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:kura-coordinator/DomainGovernedArtifact])
+    (:primary-key :kura-coordinator/entityId)
+    (:required [:kura-coordinator/entityId :kura-coordinator/epochNumber :kura-coordinator/settledAt :kura-coordinator/totalSlashed :kura-coordinator/settlementComplete])
+    (:invariant "An epoch may only be settled once all shard placements active during that epoch have been evaluated for availability compliance and collater")
+    (:meaning "Temporal boundary on EpochSettlement"))
+
+  (class :kura-coordinator/CollateralSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:kura-coordinator/DomainGovernedArtifact])
+    (:primary-key :kura-coordinator/entityId)
+    (:required [:kura-coordinator/entityId :kura-coordinator/nodeId :kura-coordinator/collateralAmount :kura-coordinator/slashingThreshold :kura-coordinator/epochNumber :kura-coordinator/scheduleActive])
+    (:invariant "All coordinator state — registrations, placements, settlements, and metadata — resides in a single R2 bucket with exactly one writer, preven")
+    (:meaning "Consistency invariant on the coordinator's R2 state bucket"))
+
+  (class :kura-coordinator/MetadataPlane
+    (:extends [:kotoba/Resource])
+    (:implements [:kura-coordinator/DomainGovernedArtifact])
+    (:primary-key :kura-coordinator/entityId)
+    (:required [:kura-coordinator/entityId :kura-coordinator/objectKey :kura-coordinator/metadataVersion :kura-coordinator/lastSyncedAt :kura-coordinator/syncConsistent])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record in the metadata plane that tracks object metadata, indexing state, and consistency for the storage network."))
+
+  (relation :kura-coordinator/nodeHasShardPlacements
+    (:from :kura-coordinator/OperatorNode)
+    (:to :kura-coordinator/ShardPlacement)
+    (:foreign-key :kura-coordinator/entityId))
+
+  (relation :kura-coordinator/shardPlacementInEpoch
+    (:from :kura-coordinator/ShardPlacement)
+    (:to :kura-coordinator/EpochSettlement)
+    (:foreign-key :kura-coordinator/entityId))
+
+  (relation :kura-coordinator/nodeHasCollateralSchedule
+    (:from :kura-coordinator/OperatorNode)
+    (:to :kura-coordinator/CollateralSchedule)
+    (:foreign-key :kura-coordinator/entityId))
+
+  (relation :kura-coordinator/metadataPlaneTracksShard
+    (:from :kura-coordinator/MetadataPlane)
+    (:to :kura-coordinator/ShardPlacement)
+    (:foreign-key :kura-coordinator/entityId))
+
+  (action :kura-coordinator/register-operator-node
+    (:target :kura-coordinator/OperatorNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new operator node with required availability declaration. Refuses registration if availability is omitted."))
+
+  (action :kura-coordinator/place-shard
+    (:target :kura-coordinator/ShardPlacement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a data shard to an operator node, respecting availability constraints and replication requirements."))
+
+  (action :kura-coordinator/settle-epoch
+    (:target :kura-coordinator/EpochSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes settlement for a given epoch, computing slashing outcomes and collateral adjustments."))
+
+  (action :kura-coordinator/update-collateral-schedule
+    (:target :kura-coordinator/CollateralSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the collateral amount or slashing threshold for an operator node's schedule entry."))
+
+  (action :kura-coordinator/sync-metadata-plane
+    (:target :kura-coordinator/MetadataPlane)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a metadata synchronization pass for a tracked object, updating version and consistency state."))
+
+)
