@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kura-coordinator-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKuraCoordinator",
+  "ontologySha256": "77f2aa95fbed85535b7a515b2c21cead8ff3596834ac1505d98b8db4bd6cd624",
+  "ontologyMetadataSha256": "a05b17e094545b983af106161456975b21a3612f4d8d38d1affee4abb7bfc25f",
+  "sdkTreeSha256": "54a99762d77d766390039ddd59e7fda5aab46cb13cb84691f0c2dd91b1ba55bc",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "82db9eb8939ba93a65698965a283c4e38122e25639a6b824589dc0b88d7c5ef4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5609e531f8a4e5731612b5382a01bd2d420fba1930827a287936860fc34aa5ef"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fc28db41076e838297299ef8b8551e2d19f60e2045fb45fcd7387a034cd04c3c"
+    },
+    {
+      "path": "sdk/ontology/actions/placeShard.ts",
+      "sha256": "7812c58f6358fcfc8d994e5fef5d9c96a461474c45e4dccd96ddf63a614d14cb"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorNode.ts",
+      "sha256": "34f7dbb7e8e7555a197a2276613ba8f71ae87111c678a6315b9c727a3f4de1a7"
+    },
+    {
+      "path": "sdk/ontology/actions/settleEpoch.ts",
+      "sha256": "bd10a27e6b63359a2990a8c0c9207bd56f53571ba32f3469dc8b9b16dd2ce24e"
+    },
+    {
+      "path": "sdk/ontology/actions/syncMetadataPlane.ts",
+      "sha256": "1c1e591a8a7e7dc09479f8f1d6a3a7ac813b20e3d0fa899c4a74447037f77623"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCollateralSchedule.ts",
+      "sha256": "5c3af79e73c530a52ceb3b60a24d52a111903c93ec80cff6756ae38e5a43a74a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac93a36c26b72ee47943c08009e235e2f51961207a45c1ebf55fb811e3de1b76"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "db151af465dbb78c9cba13d87588878e19380ed5105291c51f4178f098b04153"
+    },
+    {
+      "path": "sdk/ontology/objects/CollateralSchedule.ts",
+      "sha256": "e4c5d2bc3e2a8cb743398fcb6499d89ab5ef6e18afaf11d26f1de8be0411510f"
+    },
+    {
+      "path": "sdk/ontology/objects/EpochSettlement.ts",
+      "sha256": "9182166824890c985d8eccf71aba7b041315f120f18a096e0b0b1c9a279b611c"
+    },
+    {
+      "path": "sdk/ontology/objects/MetadataPlane.ts",
+      "sha256": "67349398509003a5c4cc814483efe22a5d542e942b861b0031f6f4ad97a87303"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorNode.ts",
+      "sha256": "4f2511c9de112d3dab6ccbc524ab92d4b41a13480e04c61dd09f11108372a89c"
+    },
+    {
+      "path": "sdk/ontology/objects/ShardPlacement.ts",
+      "sha256": "938de1f57a88b6a15fec719709a2ee3f1436017afb4d12d9688a65748cb4a91c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
