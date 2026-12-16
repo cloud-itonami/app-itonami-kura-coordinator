@@ -17,11 +17,29 @@ export namespace registerOperatorNode {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    domainOperator: {
+      displayName: 'DomainOperator';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    domainSite: {
+      displayName: 'DomainSite';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,8 +71,8 @@ export namespace registerOperatorNode {
       nullable: false;
       type: 'string';
     };
-    operatorDomain: {
-      displayName: 'OperatorDomain';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,8 +89,8 @@ export namespace registerOperatorNode {
       nullable: true;
       type: 'timestamp';
     };
-    siteLabel: {
-      displayName: 'SiteLabel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,12 +110,18 @@ export namespace registerOperatorNode {
   };
 
   /**
-   * Registers a new operator node with required availability declaration. Refuses registration if availability is omitted.
+   * Registers a new operator node with declared availability and physical capacity. Availability is required and cannot be defaulted.
    */
   export interface Params {
     readonly availability: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly domainOperator?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly domainSite?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +133,13 @@ export namespace registerOperatorNode {
 
     readonly nodeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly operatorDomain?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly physicalTb: ActionParam.PrimitiveType<'double'>;
 
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly siteLabel?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerOperatorNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new operator node with required availability declaration. Refuses registration if availability is omitted.
+     * Registers a new operator node with declared availability and physical capacity. Availability is required and cannot be defaulted.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerOperatorNode.Params,
@@ -140,30 +164,33 @@ export namespace registerOperatorNode {
 }
 
 /**
- * Registers a new operator node with required availability declaration. Refuses registration if availability is omitted.
+ * Registers a new operator node with declared availability and physical capacity. Availability is required and cannot be defaulted.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} availability
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [domainOperator]
+ * @param {ActionParam.PrimitiveType<"string">} [domainSite]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} nodeId
- * @param {ActionParam.PrimitiveType<"string">} [operatorDomain]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} physicalTb
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
- * @param {ActionParam.PrimitiveType<"string">} [siteLabel]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerOperatorNode extends ActionDefinition<registerOperatorNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerOperatorNode';
-    description: 'Registers a new operator node with required availability declaration. Refuses registration if availability is omitted.';
+    description: 'Registers a new operator node with declared availability and physical capacity. Availability is required and cannot be defaulted.';
     displayName: 'Register Operator Node';
     modifiedEntities: {
       OperatorNode: {

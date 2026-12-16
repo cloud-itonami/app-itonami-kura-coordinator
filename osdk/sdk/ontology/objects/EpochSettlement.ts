@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShardPlacement } from './ShardPlacement.js';
+import type { OperatorNode } from './OperatorNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,34 @@ import type {
 
 export namespace EpochSettlement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'epochNumber'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'participatingNodeCount'
+    | 'repositoryAnchorId'
     | 'settledAt'
-    | 'settlementComplete'
-    | 'totalSlashed'
+    | 'totalPenaltiesApplied'
+    | 'totalRewardsDistributed'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePlacement: $SingleLinkAccessor<ShardPlacement>;
+    readonly settledNodes: OperatorNode.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +84,45 @@ export namespace EpochSettlement {
     /**
      *   property status: active
      *
+     *   display name: 'IsFinalized'
+     */
+    readonly isFinalized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParticipatingNodeCount'
+     */
+    readonly participatingNodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SettledAt'
      */
     readonly settledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SettlementComplete'
+     *   display name: 'TotalPenaltiesApplied'
      */
-    readonly settlementComplete: $PropType['boolean'] | undefined;
+    readonly totalPenaltiesApplied: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalSlashed'
+     *   display name: 'TotalRewardsDistributed'
      */
-    readonly totalSlashed: $PropType['double'] | undefined;
+    readonly totalRewardsDistributed: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +165,7 @@ export interface EpochSettlement extends $ObjectTypeDefinition {
     strictProps: EpochSettlement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EpochSettlement';
-    description: 'A settlement record for a given epoch, capturing collateral status, slashing events, and final accounting for the storage period.';
+    description: 'A settlement record for a network epoch, capturing rewards, penalties, and state transitions.';
     displayName: 'Epoch Settlement';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,24 @@ export interface EpochSettlement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePlacement: $ObjectMetadata.Link<ShardPlacement, false>;
+      settledNodes: $ObjectMetadata.Link<OperatorNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +231,45 @@ export interface EpochSettlement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsFinalized'
+       */
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParticipatingNodeCount'
+       */
+      participatingNodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SettledAt'
        */
       settledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SettlementComplete'
+       *   display name: 'TotalPenaltiesApplied'
        */
-      settlementComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      totalPenaltiesApplied: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalSlashed'
+       *   display name: 'TotalRewardsDistributed'
        */
-      totalSlashed: $PropertyDef<'double', 'nullable', 'single'>;
+      totalRewardsDistributed: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

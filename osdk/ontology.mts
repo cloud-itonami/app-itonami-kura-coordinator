@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kura-coordinator under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objOperatorNode = defineObject({
   apiName: "OperatorNode",
   displayName: "Operator Node",
   pluralDisplayName: "Operator Nodes",
-  description: "A registered physical or virtual node that participates in the kura storage network by declaring availability and accepting shard placements.",
+  description: "A registered storage node that declares availability and physical capacity to the coordinator network.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,13 +137,16 @@ export const objOperatorNode = defineObject({
     nodeId: str(),
     physicalTb: dbl(),
     availability: str(),
-    operatorDomain: str(),
-    siteLabel: str(),
+    domainOperator: str(),
+    domainSite: str(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objShardPlacement = defineObject({
   apiName: "ShardPlacement",
   displayName: "Shard Placement",
   pluralDisplayName: "Shard Placements",
-  description: "A record of a data shard assigned to a specific operator node, tracking placement decisions and durability guarantees.",
+  description: "A record of a data shard assigned to a specific operator node within the storage network.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,36 +164,17 @@ export const objShardPlacement = defineObject({
     entityId: str(),
     shardId: str(),
     targetNodeId: str(),
+    shardSizeGb: dbl(),
     replicationFactor: int(),
     placedAt: ts(),
-    placementActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEpochSettlement = defineObject({
-  apiName: "EpochSettlement",
-  displayName: "Epoch Settlement",
-  pluralDisplayName: "Epoch Settlements",
-  description: "A settlement record for a given epoch, capturing collateral status, slashing events, and final accounting for the storage period.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    epochNumber: int(),
-    settledAt: ts(),
-    totalSlashed: dbl(),
-    settlementComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +184,53 @@ export const objCollateralSchedule = defineObject({
   apiName: "CollateralSchedule",
   displayName: "Collateral Schedule",
   pluralDisplayName: "Collateral Schedules",
-  description: "A schedule entry defining the collateral requirements and slashing conditions for an operator node within a given epoch.",
+  description: "A schedule defining collateral requirements and slashing conditions for operator nodes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    nodeId: str(),
-    collateralAmount: dbl(),
-    slashingThreshold: dbl(),
+    scheduleVersion: int(),
+    baseCollateralTb: dbl(),
+    slashingPenaltyRate: dbl(),
+    effectiveFrom: ts(),
+    effectiveTo: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objEpochSettlement = defineObject({
+  apiName: "EpochSettlement",
+  displayName: "Epoch Settlement",
+  pluralDisplayName: "Epoch Settlements",
+  description: "A settlement record for a network epoch, capturing rewards, penalties, and state transitions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
     epochNumber: int(),
-    scheduleActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    settledAt: ts(),
+    totalRewardsDistributed: dbl(),
+    totalPenaltiesApplied: dbl(),
+    participatingNodeCount: int(),
+    isFinalized: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,27 +240,31 @@ export const objMetadataPlane = defineObject({
   apiName: "MetadataPlane",
   displayName: "Metadata Plane",
   pluralDisplayName: "Metadata Planes",
-  description: "A record in the metadata plane that tracks object metadata, indexing state, and consistency for the storage network.",
+  description: "The authoritative metadata state for the storage network, synchronized across the coordinator.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    objectKey: str(),
-    metadataVersion: int(),
+    syncVersion: int(),
     lastSyncedAt: ts(),
-    syncConsistent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalShardsTracked: int(),
+    totalNodesTracked: int(),
+    isConsistent: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkNodeHasShardPlacements = defineLink({
-  apiName: "nodeHasShardPlacements",
+export const linkNodeHasShardPlacement = defineLink({
+  apiName: "nodeHasShardPlacement",
   one: {
     object: objOperatorNode,
     metadata: {
@@ -222,31 +286,8 @@ export const linkNodeHasShardPlacements = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkShardPlacementInEpoch = defineLink({
-  apiName: "shardPlacementInEpoch",
-  one: {
-    object: objShardPlacement,
-    metadata: {
-      apiName: "epochSettlements",
-      displayName: "epochSettlements",
-      pluralDisplayName: "epochSettlements",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEpochSettlement,
-    metadata: {
-      apiName: "sourcePlacement",
-      displayName: "sourcePlacement",
-      pluralDisplayName: "sourcePlacement",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkNodeHasCollateralSchedule = defineLink({
-  apiName: "nodeHasCollateralSchedule",
+export const linkNodeCoveredByCollateralSchedule = defineLink({
+  apiName: "nodeCoveredByCollateralSchedule",
   one: {
     object: objOperatorNode,
     metadata: {
@@ -259,9 +300,32 @@ export const linkNodeHasCollateralSchedule = defineLink({
   toMany: {
     object: objCollateralSchedule,
     metadata: {
-      apiName: "governingNode",
-      displayName: "governingNode",
-      pluralDisplayName: "governingNode",
+      apiName: "governingSchedule",
+      displayName: "governingSchedule",
+      pluralDisplayName: "governingSchedule",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkEpochSettlementCoversNode = defineLink({
+  apiName: "epochSettlementCoversNode",
+  one: {
+    object: objEpochSettlement,
+    metadata: {
+      apiName: "settledNodes",
+      displayName: "settledNodes",
+      pluralDisplayName: "settledNodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOperatorNode,
+    metadata: {
+      apiName: "settlementEpoch",
+      displayName: "settlementEpoch",
+      pluralDisplayName: "settlementEpoch",
       visibility: "NORMAL",
     },
   },
@@ -273,29 +337,98 @@ export const linkMetadataPlaneTracksShard = defineLink({
   one: {
     object: objMetadataPlane,
     metadata: {
-      apiName: "trackedPlacements",
-      displayName: "trackedPlacements",
-      pluralDisplayName: "trackedPlacements",
+      apiName: "trackedShards",
+      displayName: "trackedShards",
+      pluralDisplayName: "trackedShards",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objShardPlacement,
     metadata: {
-      apiName: "metadataSource",
-      displayName: "metadataSource",
-      pluralDisplayName: "metadataSource",
+      apiName: "trackingPlane",
+      displayName: "trackingPlane",
+      pluralDisplayName: "trackingPlane",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkMetadataPlaneTracksNode = defineLink({
+  apiName: "metadataPlaneTracksNode",
+  one: {
+    object: objMetadataPlane,
+    metadata: {
+      apiName: "trackedNodes",
+      displayName: "trackedNodes",
+      pluralDisplayName: "trackedNodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOperatorNode,
+    metadata: {
+      apiName: "trackingPlane",
+      displayName: "trackingPlane",
+      pluralDisplayName: "trackingPlane",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kuraCoordinatorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kuraCoordinatorGovernedRecords",
+      displayName: "kuraCoordinatorGovernedRecords",
+      pluralDisplayName: "kuraCoordinatorGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOperatorNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kuraCoordinatorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kuraCoordinatorDomainItems",
+      displayName: "kuraCoordinatorDomainItems",
+      pluralDisplayName: "kuraCoordinatorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOperatorNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterOperatorNode = defineCreateObjectAction({
   objectType: objOperatorNode,
   apiName: "register-operator-node",
   displayName: "Register Operator Node",
-  description: "Registers a new operator node with required availability declaration. Refuses registration if availability is omitted.",
+  description: "Registers a new operator node with declared availability and physical capacity. Availability is required and cannot be defaulted.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -314,13 +447,13 @@ export const actionPlaceShard = defineCreateObjectAction({
   objectType: objShardPlacement,
   apiName: "place-shard",
   displayName: "Place Shard",
-  description: "Assigns a data shard to an operator node, respecting availability constraints and replication requirements.",
+  description: "Assigns a data shard to an operator node based on capacity, availability, and collateral schedule constraints.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     shardId: reqStr(),
     targetNodeId: reqStr(),
-    replicationFactor: reqInt(),
+    shardSizeGb: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -333,32 +466,13 @@ export const actionSettleEpoch = defineCreateObjectAction({
   objectType: objEpochSettlement,
   apiName: "settle-epoch",
   displayName: "Settle Epoch",
-  description: "Finalizes settlement for a given epoch, computing slashing outcomes and collateral adjustments.",
+  description: "Finalizes an epoch settlement by computing rewards and penalties across all participating operator nodes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     epochNumber: reqInt(),
     settledAt: reqTs(),
-    totalSlashed: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateCollateralSchedule = defineCreateObjectAction({
-  objectType: objCollateralSchedule,
-  apiName: "update-collateral-schedule",
-  displayName: "Update Collateral Schedule",
-  description: "Updates the collateral amount or slashing threshold for an operator node's schedule entry.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    nodeId: reqStr(),
-    collateralAmount: reqDbl(),
-    slashingThreshold: reqDbl(),
+    totalRewardsDistributed: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -371,13 +485,32 @@ export const actionSyncMetadataPlane = defineCreateObjectAction({
   objectType: objMetadataPlane,
   apiName: "sync-metadata-plane",
   displayName: "Sync Metadata Plane",
-  description: "Triggers a metadata synchronization pass for a tracked object, updating version and consistency state.",
+  description: "Synchronizes the metadata plane state with the current network state, updating shard and node counts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    objectKey: reqStr(),
-    metadataVersion: reqInt(),
+    syncVersion: reqInt(),
     lastSyncedAt: reqTs(),
+    totalShardsTracked: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateCollateralSchedule = defineCreateObjectAction({
+  objectType: objCollateralSchedule,
+  apiName: "update-collateral-schedule",
+  displayName: "Update Collateral Schedule",
+  description: "Creates or updates a collateral schedule version with new base requirements and slashing parameters.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    scheduleVersion: reqInt(),
+    baseCollateralTb: reqDbl(),
+    slashingPenaltyRate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

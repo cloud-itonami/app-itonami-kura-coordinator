@@ -3,6 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShardPlacement } from './ShardPlacement.js';
 import type { CollateralSchedule } from './CollateralSchedule.js';
+import type { EpochSettlement } from './EpochSettlement.js';
+import type { MetadataPlane } from './MetadataPlane.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,22 +23,29 @@ import type {
 export namespace OperatorNode {
   export type PropertyKeys =
     | 'availability'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainOperator'
+    | 'domainSite'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'nodeId'
-    | 'operatorDomain'
+    | 'ontologyVerificationState'
     | 'physicalTb'
     | 'registeredAt'
-    | 'siteLabel'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly collateralSchedules: CollateralSchedule.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly settlementEpoch: $SingleLinkAccessor<EpochSettlement>;
     readonly shardPlacements: ShardPlacement.ObjectSet;
+    readonly trackingPlane: $SingleLinkAccessor<MetadataPlane>;
   }
 
   export interface Props {
@@ -47,9 +58,27 @@ export namespace OperatorNode {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainOperator'
+     */
+    readonly domainOperator: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainSite'
+     */
+    readonly domainSite: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +112,9 @@ export namespace OperatorNode {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorDomain'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorDomain: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +130,9 @@ export namespace OperatorNode {
     /**
      *   property status: active
      *
-     *   display name: 'SiteLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +175,7 @@ export interface OperatorNode extends $ObjectTypeDefinition {
     strictProps: OperatorNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatorNode';
-    description: 'A registered physical or virtual node that participates in the kura storage network by declaring availability and accepting shard placements.';
+    description: 'A registered storage node that declares availability and physical capacity to the coordinator network.';
     displayName: 'Operator Node';
     icon: {
       type: 'blueprint';
@@ -155,14 +184,18 @@ export interface OperatorNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       collateralSchedules: $ObjectMetadata.Link<CollateralSchedule, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      settlementEpoch: $ObjectMetadata.Link<EpochSettlement, false>;
       shardPlacements: $ObjectMetadata.Link<ShardPlacement, true>;
+      trackingPlane: $ObjectMetadata.Link<MetadataPlane, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,9 +210,27 @@ export interface OperatorNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainOperator'
+       */
+      domainOperator: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainSite'
+       */
+      domainSite: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +264,9 @@ export interface OperatorNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorDomain'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorDomain: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +282,9 @@ export interface OperatorNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SiteLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

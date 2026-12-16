@@ -17,36 +17,58 @@ import type {
 
 export namespace CollateralSchedule {
   export type PropertyKeys =
-    | 'collateralAmount'
+    | 'baseCollateralTb'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectiveFrom'
+    | 'effectiveTo'
     | 'egressPermitted'
     | 'entityId'
-    | 'epochNumber'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nodeId'
-    | 'scheduleActive'
-    | 'slashingThreshold'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheduleVersion'
+    | 'slashingPenaltyRate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingNode: $SingleLinkAccessor<OperatorNode>;
+    readonly governingSchedule: $SingleLinkAccessor<OperatorNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollateralAmount'
+     *   display name: 'BaseCollateralTb'
      */
-    readonly collateralAmount: $PropType['double'] | undefined;
+    readonly baseCollateralTb: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveFrom'
+     */
+    readonly effectiveFrom: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveTo'
+     */
+    readonly effectiveTo: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +84,6 @@ export namespace CollateralSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EpochNumber'
-     */
-    readonly epochNumber: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +96,33 @@ export namespace CollateralSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'NodeId'
+     *   display name: 'IsActive'
      */
-    readonly nodeId: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduleActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlashingThreshold'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slashingThreshold: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduleVersion'
+     */
+    readonly scheduleVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SlashingPenaltyRate'
+     */
+    readonly slashingPenaltyRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface CollateralSchedule extends $ObjectTypeDefinition {
     strictProps: CollateralSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CollateralSchedule';
-    description: 'A schedule entry defining the collateral requirements and slashing conditions for an operator node within a given epoch.';
+    description: 'A schedule defining collateral requirements and slashing conditions for operator nodes.';
     displayName: 'Collateral Schedule';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface CollateralSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingNode: $ObjectMetadata.Link<OperatorNode, false>;
+      governingSchedule: $ObjectMetadata.Link<OperatorNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +189,33 @@ export interface CollateralSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CollateralAmount'
+       *   display name: 'BaseCollateralTb'
        */
-      collateralAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      baseCollateralTb: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveFrom'
+       */
+      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveTo'
+       */
+      effectiveTo: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +231,6 @@ export interface CollateralSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EpochNumber'
-       */
-      epochNumber: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +243,33 @@ export interface CollateralSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodeId'
+       *   display name: 'IsActive'
        */
-      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleActive'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduleActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlashingThreshold'
+       *   display name: 'RepositoryAnchorId'
        */
-      slashingThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduleVersion'
+       */
+      scheduleVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SlashingPenaltyRate'
+       */
+      slashingPenaltyRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
