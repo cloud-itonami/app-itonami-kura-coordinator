@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OperatorNode } from './OperatorNode.js';
-import type { EpochSettlement } from './EpochSettlement.js';
 import type { MetadataPlane } from './MetadataPlane.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,26 +18,35 @@ import type {
 
 export namespace ShardPlacement {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isVerified'
+    | 'ontologyVerificationState'
     | 'placedAt'
-    | 'placementActive'
     | 'replicationFactor'
+    | 'repositoryAnchorId'
     | 'shardId'
+    | 'shardSizeGb'
     | 'targetNodeId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly epochSettlements: EpochSettlement.ObjectSet;
     readonly hostingNode: $SingleLinkAccessor<OperatorNode>;
-    readonly metadataSource: $SingleLinkAccessor<MetadataPlane>;
+    readonly trackingPlane: $SingleLinkAccessor<MetadataPlane>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +80,21 @@ export namespace ShardPlacement {
     /**
      *   property status: active
      *
-     *   display name: 'PlacedAt'
+     *   display name: 'IsVerified'
      */
-    readonly placedAt: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlacementActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly placementActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlacedAt'
+     */
+    readonly placedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +104,21 @@ export namespace ShardPlacement {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ShardId'
      */
     readonly shardId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShardSizeGb'
+     */
+    readonly shardSizeGb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +167,7 @@ export interface ShardPlacement extends $ObjectTypeDefinition {
     strictProps: ShardPlacement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShardPlacement';
-    description: 'A record of a data shard assigned to a specific operator node, tracking placement decisions and durability guarantees.';
+    description: 'A record of a data shard assigned to a specific operator node within the storage network.';
     displayName: 'Shard Placement';
     icon: {
       type: 'blueprint';
@@ -150,20 +176,25 @@ export interface ShardPlacement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      epochSettlements: $ObjectMetadata.Link<EpochSettlement, true>;
       hostingNode: $ObjectMetadata.Link<OperatorNode, false>;
-      metadataSource: $ObjectMetadata.Link<MetadataPlane, false>;
+      trackingPlane: $ObjectMetadata.Link<MetadataPlane, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +228,21 @@ export interface ShardPlacement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlacedAt'
+       *   display name: 'IsVerified'
        */
-      placedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlacementActive'
+       *   display name: 'OntologyVerificationState'
        */
-      placementActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlacedAt'
+       */
+      placedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +252,21 @@ export interface ShardPlacement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ShardId'
        */
       shardId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShardSizeGb'
+       */
+      shardSizeGb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

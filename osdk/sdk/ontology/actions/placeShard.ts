@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace placeShard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +47,47 @@ export namespace placeShard {
       nullable: false;
       type: 'string';
     };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     placedAt: {
       displayName: 'PlacedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    placementActive: {
-      displayName: 'PlacementActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     replicationFactor: {
       displayName: 'ReplicationFactor';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     shardId: {
       displayName: 'ShardId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    shardSizeGb: {
+      displayName: 'ShardSizeGb';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     targetNodeId: {
       displayName: 'TargetNodeId';
@@ -86,9 +110,11 @@ export namespace placeShard {
   };
 
   /**
-   * Assigns a data shard to an operator node, respecting availability constraints and replication requirements.
+   * Assigns a data shard to an operator node based on capacity, availability, and collateral schedule constraints.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +125,19 @@ export namespace placeShard {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly placedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly placementActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly replicationFactor?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly replicationFactor: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly shardId: ActionParam.PrimitiveType<'string'>;
+
+    readonly shardSizeGb: ActionParam.PrimitiveType<'double'>;
 
     readonly targetNodeId: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace placeShard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a data shard to an operator node, respecting availability constraints and replication requirements.
+     * Assigns a data shard to an operator node based on capacity, availability, and collateral schedule constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: placeShard.Params,
@@ -132,21 +164,25 @@ export namespace placeShard {
 }
 
 /**
- * Assigns a data shard to an operator node, respecting availability constraints and replication requirements.
+ * Assigns a data shard to an operator node based on capacity, availability, and collateral schedule constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [placedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [placementActive]
- * @param {ActionParam.PrimitiveType<"integer">} replicationFactor
+ * @param {ActionParam.PrimitiveType<"integer">} [replicationFactor]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} shardId
+ * @param {ActionParam.PrimitiveType<"double">} shardSizeGb
  * @param {ActionParam.PrimitiveType<"string">} targetNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace placeShard {
 export interface placeShard extends ActionDefinition<placeShard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'placeShard';
-    description: 'Assigns a data shard to an operator node, respecting availability constraints and replication requirements.';
+    description: 'Assigns a data shard to an operator node based on capacity, availability, and collateral schedule constraints.';
     displayName: 'Place Shard';
     modifiedEntities: {
       ShardPlacement: {

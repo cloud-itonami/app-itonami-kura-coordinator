@@ -2,7 +2,7 @@
   "actionTypes": {
     "place-shard": {
       "apiName": "place-shard",
-      "description": "Assigns a data shard to an operator node, respecting availability constraints and replication requirements.",
+      "description": "Assigns a data shard to an operator node based on capacity, availability, and collateral schedule constraints.",
       "displayName": "Place Shard",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,6 +109,24 @@
             }
           }
         },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "placedAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,22 +136,22 @@
           "required": false,
           "typeClasses": []
         },
-        "placementActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "PlacementActive",
-          "required": false,
-          "typeClasses": []
-        },
         "replicationFactor": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "ReplicationFactor",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "shardId": {
@@ -133,6 +160,15 @@
           },
           "description": "",
           "displayName": "ShardId",
+          "required": true,
+          "typeClasses": []
+        },
+        "shardSizeGb": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ShardSizeGb",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +205,7 @@
     },
     "register-operator-node": {
       "apiName": "register-operator-node",
-      "description": "Registers a new operator node with required availability declaration. Refuses registration if availability is omitted.",
+      "description": "Registers a new operator node with declared availability and physical capacity. Availability is required and cannot be defaulted.",
       "displayName": "Register Operator Node",
       "operations": [
         {
@@ -187,6 +223,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -194,6 +239,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "domainOperator": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainOperator",
+          "required": false,
+          "typeClasses": []
+        },
+        "domainSite": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainSite",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -285,12 +348,12 @@
           "required": true,
           "typeClasses": []
         },
-        "operatorDomain": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperatorDomain",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -312,12 +375,12 @@
           "required": false,
           "typeClasses": []
         },
-        "siteLabel": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SiteLabel",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -345,7 +408,7 @@
     },
     "settle-epoch": {
       "apiName": "settle-epoch",
-      "description": "Finalizes settlement for a given epoch, computing slashing outcomes and collateral adjustments.",
+      "description": "Finalizes an epoch settlement by computing rewards and penalties across all participating operator nodes.",
       "displayName": "Settle Epoch",
       "operations": [
         {
@@ -354,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,6 +524,42 @@
             }
           }
         },
+        "isFinalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFinalized",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "participatingNodeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ParticipatingNodeCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "settledAt": {
           "dataType": {
             "type": "timestamp"
@@ -461,21 +569,21 @@
           "required": true,
           "typeClasses": []
         },
-        "settlementComplete": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SettlementComplete",
-          "required": false,
-          "typeClasses": []
-        },
-        "totalSlashed": {
+        "totalPenaltiesApplied": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalSlashed",
+          "displayName": "TotalPenaltiesApplied",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalRewardsDistributed": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalRewardsDistributed",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +611,7 @@
     },
     "sync-metadata-plane": {
       "apiName": "sync-metadata-plane",
-      "description": "Triggers a metadata synchronization pass for a tracked object, updating version and consistency state.",
+      "description": "Synchronizes the metadata plane state with the current network state, updating shard and node counts.",
       "displayName": "Sync Metadata Plane",
       "operations": [
         {
@@ -512,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,6 +718,15 @@
             }
           }
         },
+        "isConsistent": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsConsistent",
+          "required": false,
+          "typeClasses": []
+        },
         "lastSyncedAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,31 +736,49 @@
           "required": true,
           "typeClasses": []
         },
-        "metadataVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MetadataVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "objectKey": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObjectKey",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SyncVersion",
           "required": true,
           "typeClasses": []
         },
-        "syncConsistent": {
+        "totalNodesTracked": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "SyncConsistent",
+          "displayName": "TotalNodesTracked",
           "required": false,
+          "typeClasses": []
+        },
+        "totalShardsTracked": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalShardsTracked",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +805,7 @@
     },
     "update-collateral-schedule": {
       "apiName": "update-collateral-schedule",
-      "description": "Updates the collateral amount or slashing threshold for an operator node's schedule entry.",
+      "description": "Creates or updates a collateral schedule version with new base requirements and slashing parameters.",
       "displayName": "Update Collateral Schedule",
       "operations": [
         {
@@ -670,13 +814,22 @@
         }
       ],
       "parameters": {
-        "collateralAmount": {
+        "baseCollateralTb": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CollateralAmount",
+          "displayName": "BaseCollateralTb",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -686,6 +839,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "effectiveFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveFrom",
+          "required": false,
+          "typeClasses": []
+        },
+        "effectiveTo": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveTo",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -704,15 +875,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "epochNumber": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EpochNumber",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -777,30 +939,48 @@
             }
           }
         },
-        "nodeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "NodeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "scheduleActive": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ScheduleActive",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "slashingThreshold": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduleVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ScheduleVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "slashingPenaltyRate": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SlashingThreshold",
+          "displayName": "SlashingPenaltyRate",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kura-coordinator under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CollateralSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingNode",
+          "apiName": "governingSchedule",
           "cardinality": "ONE",
-          "displayName": "governingNode",
+          "displayName": "governingSchedule",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OperatorNode.node-has-collateral-schedule.CollateralSchedule",
+          "linkTypeRid": "ri.OperatorNode.node-covered-by-collateral-schedule.CollateralSchedule",
           "objectTypeApiName": "OperatorNode",
           "status": "ACTIVE"
         }
@@ -961,7 +1133,7 @@
         "aliases": [],
         "apiName": "CollateralSchedule",
         "datasources": [],
-        "description": "A schedule entry defining the collateral requirements and slashing conditions for an operator node within a given epoch.",
+        "description": "A schedule defining collateral requirements and slashing conditions for operator nodes.",
         "displayName": "Collateral Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -971,12 +1143,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "collateralAmount": {
+          "baseCollateralTb": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CollateralAmount",
-            "rid": "ri.CollateralSchedule.collateralAmount",
+            "displayName": "BaseCollateralTb",
+            "rid": "ri.CollateralSchedule.baseCollateralTb",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CollateralSchedule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -989,6 +1173,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CollateralSchedule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveFrom",
+            "rid": "ri.CollateralSchedule.effectiveFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveTo": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveTo",
+            "rid": "ri.CollateralSchedule.effectiveTo",
             "status": {
               "type": "active"
             },
@@ -1019,18 +1227,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "epochNumber": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EpochNumber",
-            "rid": "ri.CollateralSchedule.epochNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1055,36 +1251,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "NodeId",
-            "rid": "ri.CollateralSchedule.nodeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scheduleActive": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ScheduleActive",
-            "rid": "ri.CollateralSchedule.scheduleActive",
+            "displayName": "IsActive",
+            "rid": "ri.CollateralSchedule.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "slashingThreshold": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CollateralSchedule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CollateralSchedule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduleVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ScheduleVersion",
+            "rid": "ri.CollateralSchedule.scheduleVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slashingPenaltyRate": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SlashingThreshold",
-            "rid": "ri.CollateralSchedule.slashingThreshold",
+            "displayName": "SlashingPenaltyRate",
+            "rid": "ri.CollateralSchedule.slashingPenaltyRate",
             "status": {
               "type": "active"
             },
@@ -1125,7 +1345,7 @@
     "EpochSettlement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1134,12 +1354,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourcePlacement",
-          "cardinality": "ONE",
-          "displayName": "sourcePlacement",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShardPlacement.shard-placement-in-epoch.EpochSettlement",
-          "objectTypeApiName": "ShardPlacement",
+          "apiName": "settledNodes",
+          "cardinality": "MANY",
+          "displayName": "settledNodes",
+          "linkTypeRid": "ri.EpochSettlement.epoch-settlement-covers-node.OperatorNode",
+          "objectTypeApiName": "OperatorNode",
           "status": "ACTIVE"
         }
       ],
@@ -1147,7 +1366,7 @@
         "aliases": [],
         "apiName": "EpochSettlement",
         "datasources": [],
-        "description": "A settlement record for a given epoch, capturing collateral status, slashing events, and final accounting for the storage period.",
+        "description": "A settlement record for a network epoch, capturing rewards, penalties, and state transitions.",
         "displayName": "Epoch Settlement",
         "icon": {
           "color": "#2D72D2",
@@ -1157,6 +1376,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EpochSettlement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1229,6 +1460,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isFinalized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFinalized",
+            "rid": "ri.EpochSettlement.isFinalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EpochSettlement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "participatingNodeCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ParticipatingNodeCount",
+            "rid": "ri.EpochSettlement.participatingNodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EpochSettlement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "settledAt": {
             "dataType": {
               "type": "timestamp"
@@ -1241,24 +1520,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "settlementComplete": {
+          "totalPenaltiesApplied": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "SettlementComplete",
-            "rid": "ri.EpochSettlement.settlementComplete",
+            "displayName": "TotalPenaltiesApplied",
+            "rid": "ri.EpochSettlement.totalPenaltiesApplied",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalSlashed": {
+          "totalRewardsDistributed": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalSlashed",
-            "rid": "ri.EpochSettlement.totalSlashed",
+            "displayName": "TotalRewardsDistributed",
+            "rid": "ri.EpochSettlement.totalRewardsDistributed",
             "status": {
               "type": "active"
             },
@@ -1299,7 +1578,7 @@
     "MetadataPlane": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1308,11 +1587,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedPlacements",
+          "apiName": "trackedShards",
           "cardinality": "MANY",
-          "displayName": "trackedPlacements",
+          "displayName": "trackedShards",
           "linkTypeRid": "ri.MetadataPlane.metadata-plane-tracks-shard.ShardPlacement",
           "objectTypeApiName": "ShardPlacement",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "trackedNodes",
+          "cardinality": "MANY",
+          "displayName": "trackedNodes",
+          "linkTypeRid": "ri.MetadataPlane.metadata-plane-tracks-node.OperatorNode",
+          "objectTypeApiName": "OperatorNode",
           "status": "ACTIVE"
         }
       ],
@@ -1320,7 +1607,7 @@
         "aliases": [],
         "apiName": "MetadataPlane",
         "datasources": [],
-        "description": "A record in the metadata plane that tracks object metadata, indexing state, and consistency for the storage network.",
+        "description": "The authoritative metadata state for the storage network, synchronized across the coordinator.",
         "displayName": "Metadata Plane",
         "icon": {
           "color": "#2D72D2",
@@ -1330,6 +1617,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MetadataPlane.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1390,6 +1689,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isConsistent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsConsistent",
+            "rid": "ri.MetadataPlane.isConsistent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1402,36 +1713,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "metadataVersion": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MetadataVersion",
-            "rid": "ri.MetadataPlane.metadataVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "objectKey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObjectKey",
-            "rid": "ri.MetadataPlane.objectKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MetadataPlane.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "syncConsistent": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SyncConsistent",
-            "rid": "ri.MetadataPlane.syncConsistent",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MetadataPlane.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SyncVersion",
+            "rid": "ri.MetadataPlane.syncVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalNodesTracked": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalNodesTracked",
+            "rid": "ri.MetadataPlane.totalNodesTracked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalShardsTracked": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalShardsTracked",
+            "rid": "ri.MetadataPlane.totalShardsTracked",
             "status": {
               "type": "active"
             },
@@ -1472,7 +1807,7 @@
     "OperatorNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1484,7 +1819,7 @@
           "apiName": "shardPlacements",
           "cardinality": "MANY",
           "displayName": "shardPlacements",
-          "linkTypeRid": "ri.OperatorNode.node-has-shard-placements.ShardPlacement",
+          "linkTypeRid": "ri.OperatorNode.node-has-shard-placement.ShardPlacement",
           "objectTypeApiName": "ShardPlacement",
           "status": "ACTIVE"
         },
@@ -1492,8 +1827,44 @@
           "apiName": "collateralSchedules",
           "cardinality": "MANY",
           "displayName": "collateralSchedules",
-          "linkTypeRid": "ri.OperatorNode.node-has-collateral-schedule.CollateralSchedule",
+          "linkTypeRid": "ri.OperatorNode.node-covered-by-collateral-schedule.CollateralSchedule",
           "objectTypeApiName": "CollateralSchedule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "settlementEpoch",
+          "cardinality": "ONE",
+          "displayName": "settlementEpoch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EpochSettlement.epoch-settlement-covers-node.OperatorNode",
+          "objectTypeApiName": "EpochSettlement",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "trackingPlane",
+          "cardinality": "ONE",
+          "displayName": "trackingPlane",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MetadataPlane.metadata-plane-tracks-node.OperatorNode",
+          "objectTypeApiName": "MetadataPlane",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kura-coordinator-to-repository-anchor.OperatorNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kura-coordinator-to-canonical-parent.OperatorNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1501,7 +1872,7 @@
         "aliases": [],
         "apiName": "OperatorNode",
         "datasources": [],
-        "description": "A registered physical or virtual node that participates in the kura storage network by declaring availability and accepting shard placements.",
+        "description": "A registered storage node that declares availability and physical capacity to the coordinator network.",
         "displayName": "Operator Node",
         "icon": {
           "color": "#2D72D2",
@@ -1523,12 +1894,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OperatorNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.OperatorNode.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainOperator": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainOperator",
+            "rid": "ri.OperatorNode.domainOperator",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainSite": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DomainSite",
+            "rid": "ri.OperatorNode.domainSite",
             "status": {
               "type": "active"
             },
@@ -1595,12 +2002,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorDomain": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorDomain",
-            "rid": "ri.OperatorNode.operatorDomain",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OperatorNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1631,12 +2038,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "siteLabel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SiteLabel",
-            "rid": "ri.OperatorNode.siteLabel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OperatorNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1677,7 +2084,7 @@
     "ShardPlacement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1690,22 +2097,14 @@
           "cardinality": "ONE",
           "displayName": "hostingNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OperatorNode.node-has-shard-placements.ShardPlacement",
+          "linkTypeRid": "ri.OperatorNode.node-has-shard-placement.ShardPlacement",
           "objectTypeApiName": "OperatorNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "epochSettlements",
-          "cardinality": "MANY",
-          "displayName": "epochSettlements",
-          "linkTypeRid": "ri.ShardPlacement.shard-placement-in-epoch.EpochSettlement",
-          "objectTypeApiName": "EpochSettlement",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "metadataSource",
+          "apiName": "trackingPlane",
           "cardinality": "ONE",
-          "displayName": "metadataSource",
+          "displayName": "trackingPlane",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MetadataPlane.metadata-plane-tracks-shard.ShardPlacement",
           "objectTypeApiName": "MetadataPlane",
@@ -1716,7 +2115,7 @@
         "aliases": [],
         "apiName": "ShardPlacement",
         "datasources": [],
-        "description": "A record of a data shard assigned to a specific operator node, tracking placement decisions and durability guarantees.",
+        "description": "A record of a data shard assigned to a specific operator node within the storage network.",
         "displayName": "Shard Placement",
         "icon": {
           "color": "#2D72D2",
@@ -1726,6 +2125,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShardPlacement.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1786,24 +2197,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placedAt": {
+          "isVerified": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "PlacedAt",
-            "rid": "ri.ShardPlacement.placedAt",
+            "displayName": "IsVerified",
+            "rid": "ri.ShardPlacement.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "placementActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "PlacementActive",
-            "rid": "ri.ShardPlacement.placementActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShardPlacement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "placedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PlacedAt",
+            "rid": "ri.ShardPlacement.placedAt",
             "status": {
               "type": "active"
             },
@@ -1822,12 +2245,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShardPlacement.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "shardId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ShardId",
             "rid": "ri.ShardPlacement.shardId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shardSizeGb": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ShardSizeGb",
+            "rid": "ri.ShardPlacement.shardSizeGb",
             "status": {
               "type": "active"
             },
@@ -1876,54 +2323,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kuraCoordinatorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kuraCoordinatorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kura-coordinator-to-repository-anchor.OperatorNode",
+          "objectTypeApiName": "OperatorNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kuraCoordinatorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kuraCoordinatorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kura-coordinator-to-canonical-parent.OperatorNode",
+          "objectTypeApiName": "OperatorNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKuraCoordinator",
-    "description": "Ontology for the kura-coordinator operator-facing surface: node registration, availability declaration, shard placement, and epoch settlement across a permissionless storage network.",
+    "description": "Ontology for the kura-coordinator service that governs operator node registration, shard placement, collateral scheduling, epoch settlement, and metadata plane synchronization across a permissionless",
     "displayName": "Kura Storage Network Coordinator",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kura-coordinator-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

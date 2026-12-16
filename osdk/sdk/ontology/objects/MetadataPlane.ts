@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShardPlacement } from './ShardPlacement.js';
+import type { OperatorNode } from './OperatorNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,34 @@ import type {
 
 export namespace MetadataPlane {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isConsistent'
     | 'lastSyncedAt'
-    | 'metadataVersion'
-    | 'objectKey'
-    | 'syncConsistent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'syncVersion'
+    | 'totalNodesTracked'
+    | 'totalShardsTracked'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedPlacements: ShardPlacement.ObjectSet;
+    readonly trackedNodes: OperatorNode.ObjectSet;
+    readonly trackedShards: ShardPlacement.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +79,45 @@ export namespace MetadataPlane {
     /**
      *   property status: active
      *
+     *   display name: 'IsConsistent'
+     */
+    readonly isConsistent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LastSyncedAt'
      */
     readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetadataVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly metadataVersion: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObjectKey'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly objectKey: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SyncConsistent'
+     *   display name: 'SyncVersion'
      */
-    readonly syncConsistent: $PropType['boolean'] | undefined;
+    readonly syncVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalNodesTracked'
+     */
+    readonly totalNodesTracked: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalShardsTracked'
+     */
+    readonly totalShardsTracked: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface MetadataPlane extends $ObjectTypeDefinition {
     strictProps: MetadataPlane.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MetadataPlane';
-    description: 'A record in the metadata plane that tracks object metadata, indexing state, and consistency for the storage network.';
+    description: 'The authoritative metadata state for the storage network, synchronized across the coordinator.';
     displayName: 'Metadata Plane';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface MetadataPlane extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedPlacements: $ObjectMetadata.Link<ShardPlacement, true>;
+      trackedNodes: $ObjectMetadata.Link<OperatorNode, true>;
+      trackedShards: $ObjectMetadata.Link<ShardPlacement, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +221,45 @@ export interface MetadataPlane extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsConsistent'
+       */
+      isConsistent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LastSyncedAt'
        */
       lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetadataVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      metadataVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObjectKey'
+       *   display name: 'RepositoryAnchorId'
        */
-      objectKey: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SyncConsistent'
+       *   display name: 'SyncVersion'
        */
-      syncConsistent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      syncVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalNodesTracked'
+       */
+      totalNodesTracked: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalShardsTracked'
+       */
+      totalShardsTracked: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

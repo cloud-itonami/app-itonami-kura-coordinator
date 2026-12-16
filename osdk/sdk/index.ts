@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CollateralSchedule,
   EpochSettlement,
+  RepositoryAnchor,
   MetadataPlane,
+  SekaiShushuDomain,
   OperatorNode,
   ShardPlacement,
 } from './ontology/objects.js';

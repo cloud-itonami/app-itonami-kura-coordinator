@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncMetadataPlane {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,29 +47,47 @@ export namespace syncMetadataPlane {
       nullable: false;
       type: 'string';
     };
+    isConsistent: {
+      displayName: 'IsConsistent';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     lastSyncedAt: {
       displayName: 'LastSyncedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    metadataVersion: {
-      displayName: 'MetadataVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    syncVersion: {
+      displayName: 'SyncVersion';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    objectKey: {
-      displayName: 'ObjectKey';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    syncConsistent: {
-      displayName: 'SyncConsistent';
+    totalNodesTracked: {
+      displayName: 'TotalNodesTracked';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'integer';
+    };
+    totalShardsTracked: {
+      displayName: 'TotalShardsTracked';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace syncMetadataPlane {
   };
 
   /**
-   * Triggers a metadata synchronization pass for a tracked object, updating version and consistency state.
+   * Synchronizes the metadata plane state with the current network state, updating shard and node counts.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +119,19 @@ export namespace syncMetadataPlane {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isConsistent?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly lastSyncedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly metadataVersion: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly objectKey: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly syncConsistent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly syncVersion: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalNodesTracked?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly totalShardsTracked: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace syncMetadataPlane {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a metadata synchronization pass for a tracked object, updating version and consistency state.
+     * Synchronizes the metadata plane state with the current network state, updating shard and node counts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncMetadataPlane.Params,
@@ -124,28 +156,32 @@ export namespace syncMetadataPlane {
 }
 
 /**
- * Triggers a metadata synchronization pass for a tracked object, updating version and consistency state.
+ * Synchronizes the metadata plane state with the current network state, updating shard and node counts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConsistent]
  * @param {ActionParam.PrimitiveType<"timestamp">} lastSyncedAt
- * @param {ActionParam.PrimitiveType<"integer">} metadataVersion
- * @param {ActionParam.PrimitiveType<"string">} objectKey
- * @param {ActionParam.PrimitiveType<"boolean">} [syncConsistent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} syncVersion
+ * @param {ActionParam.PrimitiveType<"integer">} [totalNodesTracked]
+ * @param {ActionParam.PrimitiveType<"integer">} totalShardsTracked
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncMetadataPlane extends ActionDefinition<syncMetadataPlane.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncMetadataPlane';
-    description: 'Triggers a metadata synchronization pass for a tracked object, updating version and consistency state.';
+    description: 'Synchronizes the metadata plane state with the current network state, updating shard and node counts.';
     displayName: 'Sync Metadata Plane';
     modifiedEntities: {
       MetadataPlane: {
